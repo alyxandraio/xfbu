@@ -1,4 +1,5 @@
 #include <xfbu/kernel.h>
+#include <xfbu/terminal.h>
 
 #include <xfbu/panic.h>
 
@@ -16,6 +17,6 @@ void kernel_main(void) {
     void* paging_test_ptr = malloc(0xc43);
     printf(":: malloc/paging test 0x%p\n", paging_test_ptr);
     free(paging_test_ptr);
-    printf(":: testing kernel panic routine...\n");
-    panic("__kernel_main: test of `__panic` function for demonstrative purposes");
+    printf(":: launching interactive terminal...\n");
+    terminal_start();
 }

@@ -77,15 +77,22 @@ reload_segmentation_regs:
 
 extern idt_preprint
 extern idt_postprint
+extern idt_init
 idt_load:
     call idt_preprint
     cli
+    push idt_start
+    call idt_init
+    add esp, 4
     lidt [idt_desc]
+    sti
     call idt_postprint
     ret
 
+global idt_start
+global idt_end
 idt_start:
-    ; something
+    times 256 dq 0
 idt_end:
 
 idt_desc:
@@ -147,7 +154,7 @@ xfbu_entry:
     call heap_init
 
     call gdt_load
-    ;call idt_load
+    call idt_load
 
     call paging_enable
 

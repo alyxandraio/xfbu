@@ -35,8 +35,8 @@ all: libkernel
 libkernel: $(OBJECTS_ASM) $(OBJECTS_C) $(OBJECTS_I686_ASM) $(OBJECTS_I686_C)
 
 compilerinforeplace:
-	sed -i '4s/.*/const char* XFBU_COMPILER = "$(CCVERSION)";/' $(XFBU_COMPILER)
-	sed -i '4s/.*/const char* XFBU_COMPILATION_DATE = "$(NOW)";/' $(XFBU_COMPILATION_DATE)
+	sed -i '' '4s/.*/const char* XFBU_COMPILER = "$(CCVERSION)";/' $(XFBU_COMPILER)
+	sed -i '' '4s/.*/const char* XFBU_COMPILATION_DATE = "$(NOW)";/' $(XFBU_COMPILATION_DATE)
 
 $(BUILD_DIR)/libkernel/c/%.o: %.c compilerinforeplace
 	mkdir -p $(@D)

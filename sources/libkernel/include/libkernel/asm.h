@@ -10,6 +10,7 @@ uint8_t inb(uint16_t);
 void outb(uint16_t, uint8_t);
 
 void asm_cli(void);
+void asm_sti(void);
 void asm_hlt(void);
 
 size_t reg_eax(void);

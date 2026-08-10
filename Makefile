@@ -12,10 +12,13 @@ export LIBGCC_PATH
 
 # floppy: xfbu_1440kb.img
 
-.PHONY: all iso i686 arm64-iphoneos clean libkernel_i686 bootloader_i686 shoeop_i686 xfbu_i686 libkernel_arm64-iphoneos bootloader_arm64-iphoneos shoeop_arm64-iphoneos xfbu_arm64-iphoneos
+.PHONY: all iso i686 arm64-iphoneos clean libkernel_i686 bootloader_i686 shoeop_i686 xfbu_i686 libkernel_arm64-iphoneos bootloader_arm64-iphoneos shoeop_arm64-iphoneos xfbu_arm64-iphoneos run qemu
 
 all:
 	@echo "must specify target"
+
+run qemu: iso
+	qemu-system-i386 -display none -cdrom ./xfbu-i686.iso -serial stdio -serial pty -no-reboot -m 256M -s
 
 iso: xfbu-i686.iso
 
