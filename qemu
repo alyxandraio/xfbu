@@ -9,7 +9,6 @@ qemu-system-i386 \
     -display none \
     -cdrom ./xfbu-i686.iso \
     -serial stdio \
-    -serial pty \
     -no-reboot \
     -m 256M \
     -s
