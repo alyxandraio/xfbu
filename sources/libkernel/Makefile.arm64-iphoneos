@@ -21,6 +21,12 @@ OBJECTS_ARM64_IPHONEOS_ASM=$(patsubst %.asm, $(BUILD_DIR)/libkernel/asm/%.o, $(S
 
 NOW:=$(shell date '+%Y-%m-%d %H:%M:%S')
 CCVERSION:=$(shell $(CC) --version | head -n1 | cut -d' ' -f1-3)
+UNAME:=$(shell uname -s)
+ifeq ($(UNAME),Darwin)
+SED:=gsed
+else ifeq ($(UNAME),Linux)
+SED:=sed
+endif
 XFBU_COMPILER:=$(shell find . -type f -name 'xfbu_compiler.c' -print)
 XFBU_COMPILATION_DATE:=$(shell find . -type f -name 'xfbu_compilation_date.c' -print)
 XFBU_BINARY_SIZE:=$(shell find . -type f -name 'xfbu_binary_size.c' -print)
@@ -30,8 +36,8 @@ XFBU_BINARY_SIZE:=$(shell find . -type f -name 'xfbu_binary_size.c' -print)
 libkernel: $(OBJECTS_ASM) $(OBJECTS_C) $(OBJECTS_ARM64_IPHONEOS_ASM) $(OBJECTS_ARM64_IPHONEOS_C)
 
 compilerinforeplace:
-	sed -i '4s/.*/const char* XFBU_COMPILER = "$(CCVERSION)";/' $(XFBU_COMPILER)
-	sed -i '4s/.*/const char* XFBU_COMPILATION_DATE = "$(NOW)";/' $(XFBU_COMPILATION_DATE)
+	$(SED) -i '4s/.*/const char* XFBU_COMPILER = "$(CCVERSION)";/' $(XFBU_COMPILER)
+	$(SED) -i '4s/.*/const char* XFBU_COMPILATION_DATE = "$(NOW)";/' $(XFBU_COMPILATION_DATE)
 
 $(BUILD_DIR)/libkernel/c/%.o: %.c compilerinforeplace $(HEADERS_C) $(HEADERS_ARM64_IPHONEOS_C)
 	mkdir -p $(@D)
