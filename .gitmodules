@@ -10,7 +10,3 @@
 	path = pongoOS
 	url = https://github.com/alyxandraio/pongoOS.git
 	branch = xfbu
-[submodule "sources/newlibc"]
-	path = sources/newlibc
-	url = https://github.com/alyxandraio/newlib.git
-	branch = master
